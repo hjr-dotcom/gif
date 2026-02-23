@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Gerador de Sticker</title>
+    <style>
+        body {
+            font-family: sans-serif;
+            background-color: #202c33; /* Cor de fundo do WhatsApp */
+            color: #e9edef;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding-top: 50px;
+        }
+        
+        .container {
+            background-color: #111b21;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+            text-align: center;
+            width: 90%;
+            max-width: 600px;
+        }
+
+        input { 
+            padding: 12px; 
+            width: 70%; 
+            border: none;
+            border-radius: 5px;
+            margin-bottom: 15px;
+        }
+
+        button {
+            padding: 12px 25px;
+            background-color: #00a884; /* Verde WhatsApp */
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        
+        button:hover { background-color: #008f6f; }
+
+        /* Área do resultado */
+        .resultado {
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid #333;
+        }
+
+        img {
+            max-width: 200px;
+            border-radius: 8px;
+            border: 2px solid #00a884;
+            display: block;
+            margin: 0 auto 15px auto;
+        }
+
+        .btn-download {
+            display: inline-block;
+            text-decoration: none;
+            background-color: #34b7f1;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 5px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>Sticker Maker 🟢</h1>
+        
+        <form action="/" method="POST">
+            <input type="text" name="prompt" placeholder="Cole o link do vídeo do X/Twitter aqui..." required>
+            <br>
+            <button type="submit">Gerar Sticker</button>
+        </form>
+
+        {% if sticker %}
+            <div class="resultado">
+                <h3>Prontinho!</h3>
+                <img src="/baixar/{{ sticker }}" alt="Sticker Gerado">
+                
+                <a href="/baixar/{{ sticker }}" download class="btn-download">
+                    ⬇️ Baixar Arquivo
+                </a>
+            </div>
+        {% endif %}
+
+        {% if erro %}
+            <p style="color: #ff5c5c;">{{ erro }}</p>
+        {% endif %}
+    </div>
+
+</body>
+</html>
